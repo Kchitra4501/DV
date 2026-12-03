@@ -1,0 +1,36 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import LabelEncoder, StandardScaler
+# Load Titanic dataset
+df = sns.load_dataset('titanic')
+# Encode categorical columns
+le = LabelEncoder()
+df['sex'] = le.fit_transform(df['sex'])
+df['embarked'] = le.fit_transform(
+df['embarked'].astype(str)
+)
+# Convert who column into binary
+df['who'] = df['who'].apply(
+lambda x: 1 if x == 'man' else 0
+)
+# Feature Engineering
+df['family_size'] = df['sibsp'] + df['parch'] + 1
+# Remove duplicates
+df = df.drop_duplicates()
+# Handle missing values
+df['age'] = df['age'].fillna(df['age'].median())
+df['fare'] = df['fare'].fillna(df['fare'].median())
+# Outlier handling
+cap = df['fare'].quantile(0.99)
+df['fare'] = df['fare'].clip(upper=cap)
+# Normalization / Standardization
+scaler = StandardScaler()
+
+df[['age', 'fare']] = scaler.fit_transform(
+df[['age', 'fare']]
+)
+# Display result
+print(df.head())
+# Save cleaned dataset
+df.to_csv("titanic_cleaned.csv", index=False)
