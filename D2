@@ -1,0 +1,68 @@
+
+import requests
+from bs4 import BeautifulSoup
+
+#Send request to the website
+url = 'https://quotes.toscrape.com/'
+
+response = requests.get(url)
+
+# Check the request status
+if response.status_code == 200:
+
+    #using BeautifulSoup
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    #Find all the quotes
+    quotes_data = []
+
+    quotes = soup.find_all('span', class_='text')
+    authors = soup.find_all('small', class_='author')
+
+    for i in range(len(quotes)):
+        quote_text = quotes[i].text
+        author = authors[i].text
+
+        # Store in dictionary
+        quotes_data.append({
+            'quote': quote_text,
+            'author': author
+        })
+
+    #Display scraped data
+    for entry in quotes_data:
+        print("Quote:", entry['quote'])
+        print("Author:", entry['author'])
+        print('---')
+
+else:
+    print("Failed to retrieve the webpage.")
+    print("Status code:", response.status_code)
+
+
+#Web Scraping:
+import requests
+
+# Step 1: Define API Key and City
+API_KEY = "YOUR_API_KEY"
+city = "London"
+
+# Step 2: Define the API endpoint
+url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
+
+# Step 3: Send a GET request to the API
+response = requests.get(url)
+
+# Step 4: Check if the request was successful
+if response.status_code == 200:
+
+    # Step 5: Convert JSON response into Python dictionary
+    data = response.json()
+
+    # Step 6: Display the weather information
+    print(f"City: {data['name']}")
+    print(f"Temperature: {data['main']['temp']}°C")
+    print(f"Weather: {data['weather'][0]['description']}")
+
+else:
+    print(f"Failed to retrieve data. Status code: {response.status_code}, Reason: {response.reason}")
