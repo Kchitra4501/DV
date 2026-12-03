@@ -1,0 +1,56 @@
+import pandas as pd
+# Create dataset 
+data = {
+'Product': ['Laptop', 'Tablet', 'Smartphone', 'Monitor', None],
+'Price': [1200, None, 800, 300, 150],
+'Category': ['Electronics', 'Electronics', None,
+'Accessories', 'Accessories'],
+'Description': [
+'High-end laptop',
+'Compact and versatile',
+'Feature-packed smartphone',
+None,
+'Affordable monitor'
+]}
+
+df = pd.DataFrame(data)
+print("Original Dataset:")
+print(df)
+# Handle missing values
+df['Product'] = df['Product'].fillna('Unknown')
+df['Price'] = df['Price'].fillna(df['Price'].median())
+df['Category'] = df['Category'].fillna('Miscellaneous')
+df['Description'] = df['Description'].fillna(
+'No description available'
+)
+print("\nAfter Handling Missing Data:")
+print(df)
+# String Manipulation
+df['Short Description'] = df['Description'].str[:10]
+df['Category'] = df['Category'].str.upper()
+df['Product'] = df['Product'].str.replace(
+' ', '-', regex=False
+)
+print("\nAfter String Manipulation:")
+print(df)
+# Save dataset
+df.to_csv("cleaned_data.csv", index=False)
+
+
+#Penguins data set
+import seaborn as sns
+df = sns.load_dataset('penguins')
+print(df.head())
+print("\nMissing Values:")
+print(df.isnull().sum())
+# Fill numerical missing values
+df['bill_length_mm'] = df['bill_length_mm'].fillna(
+df['bill_length_mm'].mean()
+)
+# Fill categorical missing values
+df['sex'] = df['sex'].fillna(
+df['sex'].mode()[0]
+)
+print("\nAfter Cleaning:")
+print(df.isnull().sum())
+
