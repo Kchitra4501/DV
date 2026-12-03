@@ -37,3 +37,89 @@ print("\nData saved in Excel format at:", excel_file_path)
 #Read Excel
 read_excel_df = pd.read_excel(excel_file_path)
 print(read_excel_df)
+
+
+
+
+import pandas as pd
+import json
+
+# Step 1: Create a More Complex Dataset
+data = {
+    "Name": ["Neha", "Ash", "Diya", "Veere", "Sheena"],
+    "Age": [25, 30, 35, 40, None],
+    "City": ["NYC", "Bombay", "Paris", "Bangalore", "Phoenix"],
+    "Salary": [70000, 80000, 120000, 110000, None],
+    "Department": ["HR", "Finance", "Engineering", "Management", "HR"]
+}
+
+# Create a DataFrame
+df = pd.DataFrame(data)
+
+print("Original Dataset:", df)
+
+#Data Cleaning
+# Handle missing values using Mean
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+
+# Handle missing values using Median
+df["Salary"] = df["Salary"].fillna(df["Salary"].median())
+
+print("\nDataset after Handling Missing Values:", df)
+
+# Add a new calculated column
+df["Tax"] = df["Salary"] * 0.2
+
+print("\nDataset after Adding Tax Column:", df)
+
+# Step 3: Save Data in Multiple Formats
+# Save as CSV
+csv_file_path = "complex_data.csv"
+
+df.to_csv(csv_file_path, index=False)
+
+print("\nData saved as CSV at:", csv_file_path)
+
+
+# Save as JSON
+json_file_path = "complex_data.json"
+
+df.to_json(json_file_path, orient='records', lines=True)
+
+print("Data saved as JSON at:", json_file_path)
+
+
+# Step 4: Read Data Back and Perform Analysis
+
+# Read from CSV
+read_csv_df = pd.read_csv(csv_file_path)
+
+print("\nData read from CSV:")
+print(read_csv_df)
+
+
+# Read from JSON
+read_json_df = pd.read_json(
+    json_file_path,
+    orient='records',
+    lines=True
+)
+
+print("\nData read from JSON:")
+print(read_json_df)
+
+
+# Step 5: Advanced Analysis
+# Mean Salary
+grouped_df = df.groupby("Department")["Salary"].mean().reset_index()
+
+print("\nAverage Salary by Department:")
+print(grouped_df)
+
+
+# Save Grouped Data as Excel
+excel_file_path = "grouped_data.xlsx"
+
+grouped_df.to_excel(excel_file_path, index=False)
+
+print("\nGrouped data saved as Excel at:", excel_file_path)
