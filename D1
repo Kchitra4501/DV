@@ -1,0 +1,39 @@
+import pandas as pd
+
+data = {
+    "Name" : ["Neha", "Kanna", "Durga",],
+    "Age" : [20,21,22],
+    "City":["NYC", "Bombay", "Bangalore"]
+  
+}
+df = pd.DataFrame(data)
+print("Original DataFrame:", df)
+
+#save data in text file
+text_file_path = "data.txt"
+
+#save to tab-delimited text file
+df.to_csv(text_file_path, index=False, sep='\t')
+print("\nData saved in text format at:", text_file_path)
+
+#read Data Back from the text file
+read_df = pd.read_csv(text_file_path, sep='\t')
+print("\nRead DataFrame from text file:", read_df)
+
+#save as JSON
+json_file_path = "data.json"
+df.to_json(json_file_path, orient="records")
+print("\nData saved in JSON format at:", json_file_path)
+
+#read JSON
+read_json_df = pd.read_json(json_file_path)
+print(read_json_df)
+
+#save as Excel
+excel_file_path = "data.xlsx"
+df.to_excel(excel_file_path, index=False)
+print("\nData saved in Excel format at:", excel_file_path)
+
+#Read Excel
+read_excel_df = pd.read_excel(excel_file_path)
+print(read_excel_df)
